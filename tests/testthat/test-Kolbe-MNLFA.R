@@ -9,13 +9,11 @@ test_that("Testing MNLFA from ", {
   ### MNLFA in OpenMx with mokken::DS14 data.
   ### Supplementary material
 
-
   ## -------------------------------
   ## Step 1: Install and load OpenMx
   ## -------------------------------
 
   library(OpenMx)
-
 
   ## -----------------------------
   ## Step 2: Load and prepare data
@@ -24,7 +22,7 @@ test_that("Testing MNLFA from ", {
   library(mokken)
 
   ## Load data
-  data("DS14", package="mokken")
+  data("DS14", package = "mokken")
 
   ## Save as data frame
   DS14 <- data.frame(DS14)
@@ -34,154 +32,287 @@ test_that("Testing MNLFA from ", {
   DS14$Si3 <- 4 - DS14$Si3.
 
   ## Standardize age
-  DS14$Age <- (DS14$Age - mean(DS14$Age))/sd(DS14$Age)
+  DS14$Age <- (DS14$Age - mean(DS14$Age)) / sd(DS14$Age)
   # mean-centering age is another option, but caused convergence difficulties with
   # this dataset
 
   ## Change order of variables
-  DS14 <- DS14[,c("Male","Age","Si1","Si3","Si6","Si8","Si10","Si11","Si14",
-                  "Na2","Na4","Na5","Na7","Na9","Na12", "Na13")]
+  DS14 <- DS14[, c(
+    "Male",
+    "Age",
+    "Si1",
+    "Si3",
+    "Si6",
+    "Si8",
+    "Si10",
+    "Si11",
+    "Si14",
+    "Na2",
+    "Na4",
+    "Na5",
+    "Na7",
+    "Na9",
+    "Na12",
+    "Na13"
+  )]
 
   ## Check data
   head(DS14)
 
   ## Create data object
-  mxdata1 <- mxData(observed=DS14, type="raw")
+  mxdata1 <- mxData(observed = DS14, type = "raw")
 
   ## Indicate names and number of indicators
-  manVars <- colnames(DS14[,-c(1,2)])
+  manVars <- colnames(DS14[, -c(1, 2)])
   nv <- length(manVars)
-
 
   ## ------------------------------------
   ## Step 3: Test full scalar invariance
   ## ------------------------------------
 
   ## Specify matrices for configural model
-  matT0 <- mxMatrix(type="Full", nrow=1, ncol=nv,
-                    free=TRUE,
-                    values=1,
-                    name="matT0")
-  matB1 <- mxMatrix(type="Full", nrow=1, ncol=nv,
-                    free=TRUE,
-                    values=0,
-                    name="matB1")
-  matB2 <- mxMatrix(type="Full", nrow=1, ncol=nv,
-                    free=TRUE,
-                    values=0,
-                    name="matB2")
-  matL0 <- mxMatrix(type="Full", nrow=nv, ncol=2,
-                    free=c(rep(c(TRUE,FALSE),7),rep(c(FALSE,TRUE),7)),
-                    values=c(rep(c(1,0),7),rep(c(0,1),7)),
-                    byrow=TRUE,
-                    name="matL0")
-  matC1 <- mxMatrix(type="Full", nrow=nv, ncol=2,
-                    free=c(rep(c(TRUE,FALSE),7),rep(c(FALSE,TRUE),7)),
-                    byrow=TRUE,
-                    values=0,
-                    name="matC1")
-  matC2 <- mxMatrix(type="Full", nrow=nv, ncol=2,
-                    free=c(rep(c(TRUE,F),7),rep(c(FALSE,TRUE),7)),
-                    byrow=TRUE,
-                    values=0,
-                    name="matC2")
-  matE0 <- mxMatrix(type="Diag", nrow=nv, ncol=nv,
-                    free=TRUE,
-                    values=1,
-                    name="matE0")
-  matD1 <- mxMatrix(type="Diag", nrow=nv, ncol=nv,
-                    free=TRUE,
-                    values=0,
-                    name="matD1")
-  matD2 <- mxMatrix(type="Diag", nrow=nv, ncol=nv,
-                    free=TRUE,
-                    values=0,
-                    name="matD2")
-  matP0 <- mxMatrix(type="Symm", nrow=2, ncol=2,
-                    free=c(FALSE,TRUE,TRUE,FALSE),
-                    values=c(1,0,0,1),
-                    name="matP0")
-  matH1 <- mxMatrix(type="Symm", nrow=2, ncol=2,
-                    free=c(FALSE,TRUE,TRUE,FALSE), # to identify the model
-                    values=0,
-                    name="matH1")
-  matH2 <- mxMatrix(type="Symm", nrow=2, ncol=2,
-                    free=c(FALSE,TRUE,TRUE,FALSE),  # to identify the model
-                    values=0,
-                    name="matH2")
-  matA0 <- mxMatrix(type="Full", nrow=2, ncol=1,
-                    free=FALSE,
-                    values=0,
-                    name="matA0")
-  matG1 <- mxMatrix(type="Full", nrow=2, ncol=1,
-                    free=FALSE, # to identify the model
-                    values=0,
-                    name="matG1")
-  matG2 <- mxMatrix(type="Full", nrow=2, ncol=1,
-                    free=FALSE, # to identify the model
-                    values=0,
-                    name="matG2")
+  matT0 <- mxMatrix(
+    type = "Full",
+    nrow = 1,
+    ncol = nv,
+    free = TRUE,
+    values = 1,
+    name = "matT0"
+  )
+  matB1 <- mxMatrix(
+    type = "Full",
+    nrow = 1,
+    ncol = nv,
+    free = TRUE,
+    values = 0,
+    name = "matB1"
+  )
+  matB2 <- mxMatrix(
+    type = "Full",
+    nrow = 1,
+    ncol = nv,
+    free = TRUE,
+    values = 0,
+    name = "matB2"
+  )
+  matL0 <- mxMatrix(
+    type = "Full",
+    nrow = nv,
+    ncol = 2,
+    free = c(rep(c(TRUE, FALSE), 7), rep(c(FALSE, TRUE), 7)),
+    values = c(rep(c(1, 0), 7), rep(c(0, 1), 7)),
+    byrow = TRUE,
+    name = "matL0"
+  )
+  matC1 <- mxMatrix(
+    type = "Full",
+    nrow = nv,
+    ncol = 2,
+    free = c(rep(c(TRUE, FALSE), 7), rep(c(FALSE, TRUE), 7)),
+    byrow = TRUE,
+    values = 0,
+    name = "matC1"
+  )
+  matC2 <- mxMatrix(
+    type = "Full",
+    nrow = nv,
+    ncol = 2,
+    free = c(rep(c(TRUE, F), 7), rep(c(FALSE, TRUE), 7)),
+    byrow = TRUE,
+    values = 0,
+    name = "matC2"
+  )
+  matE0 <- mxMatrix(
+    type = "Diag",
+    nrow = nv,
+    ncol = nv,
+    free = TRUE,
+    values = 1,
+    name = "matE0"
+  )
+  matD1 <- mxMatrix(
+    type = "Diag",
+    nrow = nv,
+    ncol = nv,
+    free = TRUE,
+    values = 0,
+    name = "matD1"
+  )
+  matD2 <- mxMatrix(
+    type = "Diag",
+    nrow = nv,
+    ncol = nv,
+    free = TRUE,
+    values = 0,
+    name = "matD2"
+  )
+  matP0 <- mxMatrix(
+    type = "Symm",
+    nrow = 2,
+    ncol = 2,
+    free = c(FALSE, TRUE, TRUE, FALSE),
+    values = c(1, 0, 0, 1),
+    name = "matP0"
+  )
+  matH1 <- mxMatrix(
+    type = "Symm",
+    nrow = 2,
+    ncol = 2,
+    free = c(FALSE, TRUE, TRUE, FALSE), # to identify the model
+    values = 0,
+    name = "matH1"
+  )
+  matH2 <- mxMatrix(
+    type = "Symm",
+    nrow = 2,
+    ncol = 2,
+    free = c(FALSE, TRUE, TRUE, FALSE), # to identify the model
+    values = 0,
+    name = "matH2"
+  )
+  matA0 <- mxMatrix(
+    type = "Full",
+    nrow = 2,
+    ncol = 1,
+    free = FALSE,
+    values = 0,
+    name = "matA0"
+  )
+  matG1 <- mxMatrix(
+    type = "Full",
+    nrow = 2,
+    ncol = 1,
+    free = FALSE, # to identify the model
+    values = 0,
+    name = "matG1"
+  )
+  matG2 <- mxMatrix(
+    type = "Full",
+    nrow = 2,
+    ncol = 1,
+    free = FALSE, # to identify the model
+    values = 0,
+    name = "matG2"
+  )
 
-  matV1 <- mxMatrix(type="Full", nrow=1, ncol=1,
-                    free=FALSE,
-                    labels="data.Male",
-                    name = "Male")
-  matV2 <- mxMatrix(type="Full", nrow=1, ncol=1,
-                    free=FALSE,
-                    labels="data.Age",
-                    name = "Age")
-  matIa <- mxMatrix(type="Diag", nrow=2, ncol=2,
-                    free=FALSE,
-                    values=1,
-                    name="matIa")
-  matIb <- mxMatrix(type="Full", nrow=2, ncol=2,
-                    free=FALSE,
-                    values=c(0,1,1,0),
-                    name="matIb")
+  matV1 <- mxMatrix(
+    type = "Full",
+    nrow = 1,
+    ncol = 1,
+    free = FALSE,
+    labels = "data.Male",
+    name = "Male"
+  )
+  matV2 <- mxMatrix(
+    type = "Full",
+    nrow = 1,
+    ncol = 1,
+    free = FALSE,
+    labels = "data.Age",
+    name = "Age"
+  )
+  matIa <- mxMatrix(
+    type = "Diag",
+    nrow = 2,
+    ncol = 2,
+    free = FALSE,
+    values = 1,
+    name = "matIa"
+  )
+  matIb <- mxMatrix(
+    type = "Full",
+    nrow = 2,
+    ncol = 2,
+    free = FALSE,
+    values = c(0, 1, 1, 0),
+    name = "matIb"
+  )
 
   ## Specify algebra for the dependent parameters
-  matT <- mxAlgebra(expression=matT0+matB1*Male+matB2*Age,
-                    name="matT")
-  matL <- mxAlgebra(expression=matL0+matC1*Male+matC2*Age,
-                    name="matL")
-  matE <- mxAlgebra(expression=matE0*exp(matD1*Male+matD2*Age),
-                    name="matE")
-  matA <- mxAlgebra(expression=matA0+matG1*Male+matG2*Age,
-                    name="matA")
+  matT <- mxAlgebra(
+    expression = matT0 + matB1 * Male + matB2 * Age,
+    name = "matT"
+  )
+  matL <- mxAlgebra(
+    expression = matL0 + matC1 * Male + matC2 * Age,
+    name = "matL"
+  )
+  matE <- mxAlgebra(
+    expression = matE0 * exp(matD1 * Male + matD2 * Age),
+    name = "matE"
+  )
+  matA <- mxAlgebra(
+    expression = matA0 + matG1 * Male + matG2 * Age,
+    name = "matA"
+  )
 
   ## Specify algebra for covariance matrix of factors (transformed to ensure positive definite matrices)
-  matVar <- mxAlgebra(expression=(matP0*exp(matH1*Male+matH2*Age)),
-                      name="matVar")
-  matR <- mxAlgebra(expression=(exp(2*(matP0+matH1*Male+matH2*Age))-1)/
-                      (exp(2*(matP0+matH1*Male+matH2*Age))+1),
-                    name="matR")
-  matCov <- mxAlgebra(expression=(matIa*sqrt(matVar))%*%matR%*%(matIa*sqrt(matVar)),
-                      name="matCov")
-  matP <- mxAlgebra(expression=matIa*matVar+matIb*matCov,
-                    name="matP")
+  matVar <- mxAlgebra(
+    expression = (matP0 * exp(matH1 * Male + matH2 * Age)),
+    name = "matVar"
+  )
+  matR <- mxAlgebra(
+    expression = (exp(2 * (matP0 + matH1 * Male + matH2 * Age)) - 1) /
+      (exp(2 * (matP0 + matH1 * Male + matH2 * Age)) + 1),
+    name = "matR"
+  )
+  matCov <- mxAlgebra(
+    expression = (matIa * sqrt(matVar)) %*% matR %*% (matIa * sqrt(matVar)),
+    name = "matCov"
+  )
+  matP <- mxAlgebra(expression = matIa * matVar + matIb * matCov, name = "matP")
 
   ## Specify model-implied matrices
-  matC <- mxAlgebra(expression=matL%*%matP%*%t(matL)+matE,
-                    name="matC")
-  matM <- mxAlgebra(expression=matT+t(matL%*%matA),
-                    name="matM")
+  matC <- mxAlgebra(
+    expression = matL %*% matP %*% t(matL) + matE,
+    name = "matC"
+  )
+  matM <- mxAlgebra(expression = matT + t(matL %*% matA), name = "matM")
 
   ## Specify expectation and fit function
-  expF <- mxExpectationNormal(covariance="matC",
-                              means="matM",
-                              dimnames=manVars)
+  expF <- mxExpectationNormal(
+    covariance = "matC",
+    means = "matM",
+    dimnames = manVars
+  )
   fitF <- mxFitFunctionML()
 
   ## Make mxModel object and run the model
-  modConfig <- mxModel(model="Configural",
-                       matT, matT0, matB1, matB2,
-                       matL, matL0, matC1, matC2,
-                       matE, matE0, matD1, matD2,
-                       matP, matP0, matH1, matH2,
-                       matA, matA0, matG1, matG2,
-                       matIa, matIb, matV1, matV2,
-                       matVar, matR, matCov, matM, matC,
-                       expF, fitF, mxdata1)
+  modConfig <- mxModel(
+    model = "Configural",
+    matT,
+    matT0,
+    matB1,
+    matB2,
+    matL,
+    matL0,
+    matC1,
+    matC2,
+    matE,
+    matE0,
+    matD1,
+    matD2,
+    matP,
+    matP0,
+    matH1,
+    matH2,
+    matA,
+    matA0,
+    matG1,
+    matG2,
+    matIa,
+    matIb,
+    matV1,
+    matV2,
+    matVar,
+    matR,
+    matCov,
+    matM,
+    matC,
+    expF,
+    fitF,
+    mxdata1
+  )
   fitConfig <- mxRun(modConfig)
   summary(fitConfig)
 
@@ -243,48 +374,101 @@ Na13 ~ {iNa_13 := iNa0_13 + iNa1_13*data.Age + iNa2_13*data.Male}*1
 "
 
   library(mxsem)
-  mnlfa_model <- mxsem(model = mnlfa_syntax,
-                       data = DS14,
-                       # we scaled the latent variables manually,
-                       # so we will set all automatic scalings to FALSE:
-                       scale_loadings = FALSE,
-                       scale_latent_variances = FALSE)
+  mnlfa_model <- mxsem(
+    model = mnlfa_syntax,
+    data = DS14,
+    # we scaled the latent variables manually,
+    # so we will set all automatic scalings to FALSE:
+    scale_loadings = FALSE,
+    scale_latent_variances = FALSE
+  )
 
   mnlfa_model <- mxRun(mnlfa_model)
 
   #### Comparison ####
 
-  testthat::expect_equal(logLik(fitConfig), logLik(mnlfa_model), tolerance = 0.001)
+  testthat::expect_equal(
+    logLik(fitConfig),
+    logLik(mnlfa_model),
+    tolerance = 0.001
+  )
 
   # Intercepts of regression coefficients:
-  testthat::expect_lt(max(abs(fitConfig$matT0$values - c(coef(mnlfa_model)[grepl("^iSi0_", names(coef(mnlfa_model)))],
-                                                         coef(mnlfa_model)[grepl("^iNa0_", names(coef(mnlfa_model)))]))), 0.001)
+  testthat::expect_lt(
+    max(abs(
+      fitConfig$matT0$values -
+        c(
+          coef(mnlfa_model)[grepl("^iSi0_", names(coef(mnlfa_model)))],
+          coef(mnlfa_model)[grepl("^iNa0_", names(coef(mnlfa_model)))]
+        )
+    )),
+    0.001
+  )
 
   # Regression coefficients for Age
-  testthat::expect_lt(max(abs(fitConfig$matB2$values -
-                                c(coef(mnlfa_model)[grepl("^iSi1_", names(coef(mnlfa_model)))],
-                                  coef(mnlfa_model)[grepl("^iNa1_", names(coef(mnlfa_model)))]))), 0.001)
+  testthat::expect_lt(
+    max(abs(
+      fitConfig$matB2$values -
+        c(
+          coef(mnlfa_model)[grepl("^iSi1_", names(coef(mnlfa_model)))],
+          coef(mnlfa_model)[grepl("^iNa1_", names(coef(mnlfa_model)))]
+        )
+    )),
+    0.001
+  )
 
   # Regression coefficients for Gender
-  testthat::expect_lt(max(abs(fitConfig$matB1$values -
-                                c(coef(mnlfa_model)[grepl("^iSi2_", names(coef(mnlfa_model)))],
-                                  coef(mnlfa_model)[grepl("^iNa2_", names(coef(mnlfa_model)))]))), 0.001)
+  testthat::expect_lt(
+    max(abs(
+      fitConfig$matB1$values -
+        c(
+          coef(mnlfa_model)[grepl("^iSi2_", names(coef(mnlfa_model)))],
+          coef(mnlfa_model)[grepl("^iNa2_", names(coef(mnlfa_model)))]
+        )
+    )),
+    0.001
+  )
 
   # Expectations
-  testthat::expect_lt(max(abs(mxGetExpected(fitConfig, "covariance") -
-                                mxGetExpected(mnlfa_model, "covariance"))), 0.001)
+  dim_names <- dimnames(mxGetExpected(fitConfig, "covariance"))
+  testthat::expect_lt(
+    max(abs(
+      mxGetExpected(fitConfig, "covariance") -
+        mxGetExpected(mnlfa_model, "covariance")[dim_names[[1]], dim_names[[2]]]
+    )),
+    0.001
+  )
 
-  testthat::expect_lt(max(abs(mxGetExpected(fitConfig, "means") -
-                                mxGetExpected(mnlfa_model, "means"))), 0.001)
+  testthat::expect_lt(
+    max(abs(
+      mxGetExpected(fitConfig, "means") -
+        mxGetExpected(mnlfa_model, "means")[, dim_names[[2]]]
+    )),
+    0.001
+  )
 
   # Model matrices
-  testthat::expect_lt(max(abs(mxEval(A, mnlfa_model, compute=TRUE)[1:14, c("SI", "NA")] -
-                                mxEval(matL, fitConfig, compute=TRUE))), 0.001)
+  testthat::expect_lt(
+    max(abs(
+      mxEval(A, mnlfa_model, compute = TRUE)[dim_names[[1]], c("SI", "NA")] -
+        mxEval(matL, fitConfig, compute = TRUE)
+    )),
+    0.001
+  )
 
-  testthat::expect_lt(max(abs(mxEval(S, mnlfa_model, compute=TRUE)[1:14, 1:14] -
-                                mxEval(matE, fitConfig, compute=TRUE))), 0.001)
+  testthat::expect_lt(
+    max(abs(
+      mxEval(S, mnlfa_model, compute = TRUE)[dim_names[[1]], dim_names[[2]]] -
+        mxEval(matE, fitConfig, compute = TRUE)
+    )),
+    0.001
+  )
 
-  testthat::expect_lt(max(abs(mxEval(M, mnlfa_model, compute=TRUE)[,1:14] -
-                                mxEval(matM, fitConfig, compute=TRUE))), 0.001)
-
+  testthat::expect_lt(
+    max(abs(
+      mxEval(M, mnlfa_model, compute = TRUE)[, dim_names[[2]]] -
+        mxEval(matM, fitConfig, compute = TRUE)
+    )),
+    0.001
+  )
 })
