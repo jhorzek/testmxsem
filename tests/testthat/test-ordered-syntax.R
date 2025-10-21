@@ -14,15 +14,13 @@ test_that("testing ordered data - syntax 1", {
 F1 =~ x1 + x2 + x3 + z1 + z2 + z3
 "
 
-  mxsem_model <- mxsem(
+  parameter_table <- mxsem::create_parameter_table(
     model = mod_syntax,
-    data = oneFactorJoint,
     ordered = c(
       "z1",
       "z2",
       "z3"
-    ),
-    return_parameter_table = TRUE
+    )
   )
 
   # mxsem should have added the intercepts and the residual variances for
@@ -34,16 +32,16 @@ F1 =~ x1 + x2 + x3 + z1 + z2 + z3
   )) {
     testthat::expect_true(
       any(
-        mxsem_model$parameter_table$parameter_table$lhs == i &
-          mxsem_model$parameter_table$parameter_table$rhs == "1" &
-          mxsem_model$parameter_table$parameter_table$modifier == "0"
+        parameter_table$parameters$lhs == i &
+          parameter_table$parameters$rhs == "1" &
+          parameter_table$parameters$modifier == "0"
       )
     )
     testthat::expect_true(
       any(
-        mxsem_model$parameter_table$parameter_table$lhs == i &
-          mxsem_model$parameter_table$parameter_table$rhs == i &
-          mxsem_model$parameter_table$parameter_table$modifier == "1"
+        parameter_table$parameters$lhs == i &
+          parameter_table$parameters$rhs == i &
+          parameter_table$parameters$modifier == "1"
       )
     )
   }
@@ -69,29 +67,27 @@ F1 =~ x1 + x2 + x3 + z1 + z2 + z3
   z1 ~~ 2*z1
 "
 
-  mxsem_model <- mxsem(
+  parameter_table <- mxsem::create_parameter_table(
     model = mod_syntax,
-    data = oneFactorJoint,
     ordered = c(
       "z1",
       "z2",
       "z3"
-    ),
-    return_parameter_table = TRUE
+    )
   )
 
   testthat::expect_true(
     any(
-      mxsem_model$parameter_table$parameter_table$lhs == "z1" &
-        mxsem_model$parameter_table$parameter_table$rhs == "1" &
-        mxsem_model$parameter_table$parameter_table$modifier == "5"
+      parameter_table$parameters$lhs == "z1" &
+        parameter_table$parameters$rhs == "1" &
+        parameter_table$parameters$modifier == "5"
     )
   )
   testthat::expect_true(
     any(
-      mxsem_model$parameter_table$parameter_table$lhs == "z1" &
-        mxsem_model$parameter_table$parameter_table$rhs == "z1" &
-        mxsem_model$parameter_table$parameter_table$modifier == "2"
+      parameter_table$parameters$lhs == "z1" &
+        parameter_table$parameters$rhs == "z1" &
+        parameter_table$parameters$modifier == "2"
     )
   )
   # mxsem should have added the intercepts and the residual variances for
@@ -102,16 +98,16 @@ F1 =~ x1 + x2 + x3 + z1 + z2 + z3
   )) {
     testthat::expect_true(
       any(
-        mxsem_model$parameter_table$parameter_table$lhs == i &
-          mxsem_model$parameter_table$parameter_table$rhs == "1" &
-          mxsem_model$parameter_table$parameter_table$modifier == "0"
+        parameter_table$parameters$lhs == i &
+          parameter_table$parameters$rhs == "1" &
+          parameter_table$parameters$modifier == "0"
       )
     )
     testthat::expect_true(
       any(
-        mxsem_model$parameter_table$parameter_table$lhs == i &
-          mxsem_model$parameter_table$parameter_table$rhs == i &
-          mxsem_model$parameter_table$parameter_table$modifier == "1"
+        parameter_table$parameters$lhs == i &
+          parameter_table$parameters$rhs == i &
+          parameter_table$parameters$modifier == "1"
       )
     )
   }
@@ -136,23 +132,21 @@ F1 =~ x1 + x2 + x3 + z1 + z2 + z3
 "
 
   testthat::expect_warning(
-    mxsem_model <- mxsem(
+    parameter_table <- mxsem::create_parameter_table(
       model = mod_syntax,
-      data = oneFactorJoint,
       ordered = c(
         "z1",
         "z2",
         "z3"
-      ),
-      return_parameter_table = TRUE
+      )
     )
   )
 
   testthat::expect_true(
     any(
-      mxsem_model$parameter_table$parameter_table$lhs == "z1" &
-        mxsem_model$parameter_table$parameter_table$op == "~*~" &
-        mxsem_model$parameter_table$parameter_table$rhs == "z1"
+      parameter_table$parameters$lhs == "z1" &
+        parameter_table$parameters$op == "~*~" &
+        parameter_table$parameters$rhs == "z1"
     )
   )
 
@@ -164,16 +158,16 @@ F1 =~ x1 + x2 + x3 + z1 + z2 + z3
   )) {
     testthat::expect_true(
       any(
-        mxsem_model$parameter_table$parameter_table$lhs == i &
-          mxsem_model$parameter_table$parameter_table$rhs == "1" &
-          mxsem_model$parameter_table$parameter_table$modifier == "0"
+        parameter_table$parameters$lhs == i &
+          parameter_table$parameters$rhs == "1" &
+          parameter_table$parameters$modifier == "0"
       )
     )
     testthat::expect_true(
       any(
-        mxsem_model$parameter_table$parameter_table$lhs == i &
-          mxsem_model$parameter_table$parameter_table$rhs == i &
-          mxsem_model$parameter_table$parameter_table$modifier == "1"
+        parameter_table$parameters$lhs == i &
+          parameter_table$parameters$rhs == i &
+          parameter_table$parameters$modifier == "1"
       )
     )
   }
@@ -199,32 +193,30 @@ F1 =~ x1 + x2 + x3 + z1 + z2 + z3
 "
 
   testthat::expect_warning(
-    mxsem_model <- mxsem(
+    parameter_table <- mxsem::create_parameter_table(
       model = mod_syntax,
-      data = oneFactorJoint,
       ordered = c(
         "z1",
         "z2",
         "z3"
       ),
-      return_parameter_table = TRUE,
       ordered_parameterization = "delta"
     )
   )
 
   testthat::expect_true(
     any(
-      mxsem_model$parameter_table$parameter_table$lhs == "z1" &
-        mxsem_model$parameter_table$parameter_table$op == "~~" &
-        mxsem_model$parameter_table$parameter_table$rhs == "z1"
+      parameter_table$parameters$lhs == "z1" &
+        parameter_table$parameters$op == "~~" &
+        parameter_table$parameters$rhs == "z1"
     )
   )
 
   testthat::expect_true(
     any(
-      mxsem_model$parameter_table$parameter_table$lhs == "z1" &
-        mxsem_model$parameter_table$parameter_table$op == "~" &
-        mxsem_model$parameter_table$parameter_table$rhs == "1"
+      parameter_table$parameters$lhs == "z1" &
+        parameter_table$parameters$op == "~" &
+        parameter_table$parameters$rhs == "1"
     )
   )
 
@@ -236,9 +228,9 @@ F1 =~ x1 + x2 + x3 + z1 + z2 + z3
   )) {
     testthat::expect_true(
       any(
-        mxsem_model$parameter_table$parameter_table$lhs == i &
-          mxsem_model$parameter_table$parameter_table$op == "~*~" &
-          mxsem_model$parameter_table$parameter_table$rhs == i
+        parameter_table$parameters$lhs == i &
+          parameter_table$parameters$op == "~*~" &
+          parameter_table$parameters$rhs == i
       )
     )
   }

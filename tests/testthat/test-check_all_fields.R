@@ -21,34 +21,38 @@ test_that("check all fields", {
     y6 ~~ y8
 '
 
-  fit_mxsem <- mxsem(model, data = PoliticalDemocracy, return_parameter_table = TRUE)
+  parameter_table <- mxsem::create_parameter_table(
+    model
+  )
 
-  testthat::expect_no_error(mxsem:::check_all_fields(fit_mxsem$parameter_table))
-  fit_mxsem$parameter_table$parameter_table$lhs[1] <- "abc_kjshdfgk\\uslkg"
-  testthat::expect_error(mxsem:::check_all_fields(fit_mxsem$parameter_table))
-  fit_mxsem$parameter_table$parameter_table$lhs[1] <- "abc_kjshd*uslkg"
-  testthat::expect_error(mxsem:::check_all_fields(fit_mxsem$parameter_table))
-  fit_mxsem$parameter_table$parameter_table$lhs[1] <- "abc_kjs.lkg"
-  testthat::expect_error(mxsem:::check_all_fields(fit_mxsem$parameter_table))
-  fit_mxsem$parameter_table$parameter_table$lhs[1] <- "_abc_"
-  testthat::expect_no_error(mxsem:::check_all_fields(fit_mxsem$parameter_table))
+  testthat::expect_no_error(mxsem:::check_all_fields(parameter_table))
+  parameter_table$parameters$lhs[1] <- "abc_kjshdfgk\\uslkg"
+  testthat::expect_error(mxsem:::check_all_fields(parameter_table))
+  parameter_table$parameters$lhs[1] <- "abc_kjshd*uslkg"
+  testthat::expect_error(mxsem:::check_all_fields(parameter_table))
+  parameter_table$parameters$lhs[1] <- "abc_kjs.lkg"
+  testthat::expect_error(mxsem:::check_all_fields(parameter_table))
+  parameter_table$parameters$lhs[1] <- "_abc_"
+  testthat::expect_no_error(mxsem:::check_all_fields(parameter_table))
 
-  fit_mxsem$parameter_table$parameter_table$rhs[1] <- "abc_kjshdfgk\\uslkg"
-  testthat::expect_error(mxsem:::check_all_fields(fit_mxsem$parameter_table))
-  fit_mxsem$parameter_table$parameter_table$rhs[1] <- "abc_kjshd*uslkg"
-  testthat::expect_error(mxsem:::check_all_fields(fit_mxsem$parameter_table))
-  fit_mxsem$parameter_table$parameter_table$rhs[1] <- "abc_kjs.lkg"
-  testthat::expect_error(mxsem:::check_all_fields(fit_mxsem$parameter_table))
-  fit_mxsem$parameter_table$parameter_table$rhs[1] <- "_abc_"
-  testthat::expect_no_error(mxsem:::check_all_fields(fit_mxsem$parameter_table))
+  parameter_table$parameters$rhs[1] <- "abc_kjshdfgk\\uslkg"
+  testthat::expect_error(mxsem:::check_all_fields(parameter_table))
+  parameter_table$parameters$rhs[1] <- "abc_kjshd*uslkg"
+  testthat::expect_error(mxsem:::check_all_fields(parameter_table))
+  parameter_table$parameters$rhs[1] <- "abc_kjs.lkg"
+  testthat::expect_error(mxsem:::check_all_fields(parameter_table))
+  parameter_table$parameters$rhs[1] <- "_abc_"
+  testthat::expect_no_error(mxsem:::check_all_fields(parameter_table))
 
-  fit_mxsem$parameter_table$parameter_table$modifier[1] <- "{abc_kjshd*uslkg\\kjdf*lkdf}"
-  testthat::expect_no_error(mxsem:::check_all_fields(fit_mxsem$parameter_table))
+  parameter_table$parameters$modifier[
+    1
+  ] <- "{abc_kjshd*uslkg\\kjdf*lkdf}"
+  testthat::expect_no_error(mxsem:::check_all_fields(parameter_table))
 
-  fit_mxsem$parameter_table$user_defined <- "{abc_kjshd*uslkg\\kjdf*lkdf}"
-  testthat::expect_no_error(mxsem:::check_all_fields(fit_mxsem$parameter_table))
-  fit_mxsem$parameter_table$user_defined <- "abc_kjshd*uslkg\\kjdf*lkdf}"
-  testthat::expect_error(mxsem:::check_all_fields(fit_mxsem$parameter_table))
-  fit_mxsem$parameter_table$user_defined <- "{abc_kjshd*uslkg\\kjdf*lkdf"
-  testthat::expect_error(mxsem:::check_all_fields(fit_mxsem$parameter_table))
+  parameter_table$user_defined <- "{abc_kjshd*uslkg\\kjdf*lkdf}"
+  testthat::expect_no_error(mxsem:::check_all_fields(parameter_table))
+  parameter_table$user_defined <- "abc_kjshd*uslkg\\kjdf*lkdf}"
+  testthat::expect_error(mxsem:::check_all_fields(parameter_table))
+  parameter_table$user_defined <- "{abc_kjshd*uslkg\\kjdf*lkdf"
+  testthat::expect_error(mxsem:::check_all_fields(parameter_table))
 })
