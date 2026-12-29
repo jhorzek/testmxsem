@@ -262,7 +262,7 @@ F1 =~ x1 + x2 + x3 + z1 + z2 + z3
       "z3"
     ),
     ordered_parameterization = "delta"
-  ))
+  ), regexp = "across different items")
 
   mod_syntax <- "
 F1 =~ x1 + x2 + x3 + z1 + z2 + z3
@@ -278,5 +278,39 @@ F1 =~ x1 + x2 + x3 + z1 + z2 + z3
       "z3"
     ),
     ordered_parameterization = "delta"
+  ), regexp = "non-numeric modifier")
+})
+
+test_that("testing ordered data - syntax 3 fitted model (regression test)", {
+  library(OpenMx)
+  library(mxsem)
+  set.seed(2314)
+
+  oneFactorJoint <- myFADataRaw[, c("x1", "x2", "x3", "z1", "z2", "z3")]
+  oneFactorJoint$z1 <- mxFactor(oneFactorJoint$z1, levels = c(0, 1))
+  oneFactorJoint$z2 <- mxFactor(oneFactorJoint$z2, levels = c(0, 1))
+  oneFactorJoint$z3 <- mxFactor(oneFactorJoint$z3, levels = c(0, 1, 2))
+
+  # z1 ~*~ z1 with an empty modifier previously produced a degenerate
+  # constraint (unary minus) implying a total variance of 0 for z1.
+  mod <- suppressWarnings(mxsem(
+    model = "
+F1 =~ x1 + x2 + x3 + z1 + z2 + z3
+  z1 ~*~ z1
+",
+    data = oneFactorJoint,
+    ordered = c("z1", "z2", "z3")
   ))
+  fit <- mxRun(mod)
+
+  A <- mxEval(A, fit)
+  S_final <- mxEval(S_final, fit)
+  M_final <- mxEval(M_final, fit)
+  G <- solve(diag(nrow(A)) - A)
+  imp_cov <- G %*% S_final %*% t(G)
+  imp_mean <- as.vector(G %*% t(M_final))
+  i <- match("z1", colnames(A))
+
+  testthat::expect_lt(abs(imp_cov[i, i] - 1), 1e-4)
+  testthat::expect_lt(abs(imp_mean[i]), 1e-4)
 })
